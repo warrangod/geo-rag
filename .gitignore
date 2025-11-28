@@ -1,2 +1,35 @@
-doc/
-CLAUDE.md
+# Environment
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Data & Logs
+data/
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+
+# MCP Config (contains paths)
+.mcp.json
+
+# OS
+.DS_Store
+Thumbs.db
