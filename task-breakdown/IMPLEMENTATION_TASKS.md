@@ -37,8 +37,10 @@ tree -L 2 .
 ├── config/
 ├── doc/
 │   ├── RAG_LEGACY_CODE_SETUP_GUIDE.md
-│   ├── RAG_QUICK_REFERENCE.md
-│   └── IMPLEMENTATION_TASKS.md
+│   └── RAG_QUICK_REFERENCE.md
+├── task-breakdown/
+│   ├── IMPLEMENTATION_TASKS.md
+│   └── TASK_TRACKER.md
 └── CLAUDE.md
 ```
 
