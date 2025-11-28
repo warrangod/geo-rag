@@ -1,9 +1,10 @@
-FROM pytorch/pytorch:2.1.2-cuda12.1-cudnn8-runtime
+FROM python:3.12-slim-trixie
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 # Set working directory
 WORKDIR /app
 
-# Install system dependencies
+# Install system dependencies for CUDA and other requirements
 RUN apt-get update && apt-get install -y \
     curl \
     git \
@@ -12,14 +13,15 @@ RUN apt-get update && apt-get install -y \
 # Copy requirements first for better caching
 COPY requirements.txt .
 
-# Install Python dependencies
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+# Install Python dependencies using uv
+# Note: PyTorch with CUDA will be installed from requirements
+RUN uv pip install --system torch torchvision --index-url https://download.pytorch.org/whl/cu121 && \
+    uv pip install --system -r requirements.txt
 
 # Copy application code
 COPY rag_server.py .
 
-# Download embedding model at build time (optional, for faster startup)
+# Download embedding model at build time (for faster startup)
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
 
 # Expose port
