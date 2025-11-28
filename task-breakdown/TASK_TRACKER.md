@@ -1,0 +1,809 @@
+# Task Tracker: RAG System Implementation
+
+**Project**: GeoRAG - Semantic Search for Legacy Geospatial Code
+**Started**: ___________
+**Target Completion**: ___________
+**Last Updated**: ___________
+
+---
+
+## Progress Overview
+
+| Phase | Status | Progress | Est. Time | Actual Time |
+|-------|--------|----------|-----------|-------------|
+| Phase 1: Infrastructure | ⬜ Not Started | 0/10 tasks | 2.5-3h | |
+| Phase 2: Testing | ⬜ Not Started | 0/6 tasks | 1-1.5h | |
+| Phase 3: Full Indexing | ⬜ Not Started | 0/4 tasks | 3-5h | |
+| Phase 4: Network & Docs | ⬜ Not Started | 0/6 tasks | 1.5h | |
+| **TOTAL** | **⬜ 0%** | **0/26 tasks** | **8.5-10.5h** | |
+
+**Status Legend**: ⬜ Not Started | 🔄 In Progress | ✅ Complete | ❌ Blocked
+
+---
+
+# PHASE 1: Core Infrastructure Setup
+
+**Phase Status**: ⬜ Not Started
+**Started**: ___________
+**Completed**: ___________
+**Total Time**: ___________
+
+## Task 1.1: Create Project Directory Structure
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 2 minutes
+
+**Checklist**:
+- [ ] Created `data/chroma_data/` directory
+- [ ] Created `logs/` directory
+- [ ] Created `config/` directory
+- [ ] Verified directory structure with `tree`
+- [ ] No permission errors
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.2: Create Python Requirements File
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 3 minutes
+
+**Checklist**:
+- [ ] Created `requirements.txt`
+- [ ] Verified file content
+- [ ] Tested with `pip install --dry-run`
+- [ ] No syntax errors
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.3: Create Environment Variables Template
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 5 minutes
+
+**Checklist**:
+- [ ] Created `.env.example`
+- [ ] Copied to `.env`
+- [ ] Reviewed all configuration values
+- [ ] Updated paths if needed
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.4: Create Docker Compose Configuration
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 10 minutes
+
+**Checklist**:
+- [ ] Created `docker-compose.yml`
+- [ ] Validated syntax with `docker-compose config`
+- [ ] Verified GPU configuration
+- [ ] Verified volume mounts
+- [ ] No validation errors
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.5: Create Dockerfile for RAG API Server
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 5 minutes
+
+**Checklist**:
+- [ ] Created `Dockerfile`
+- [ ] Verified base image
+- [ ] Checked CUDA version compatibility
+- [ ] Validated syntax
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.6: Implement RAG API Server
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 45 minutes
+
+**Checklist**:
+- [ ] Created `rag_server.py`
+- [ ] Implemented all endpoints (/health, /index, /search, /collections)
+- [ ] Added geospatial metadata extraction
+- [ ] Added chunking logic
+- [ ] Validated Python syntax
+- [ ] Checked imports availability
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.7: Implement MCP Client for Claude Code
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 30 minutes
+
+**Checklist**:
+- [ ] Created `mcp_client.py`
+- [ ] Implemented all MCP tools (index, search, list, status)
+- [ ] Made file executable
+- [ ] Validated Python syntax
+- [ ] Checked fastmcp compatibility
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.8: Create MCP Configuration Examples
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 10 minutes
+
+**Checklist**:
+- [ ] Created `.mcp.json.example`
+- [ ] Created `doc/CONFIG_INSTRUCTIONS.md`
+- [ ] Verified paths are correct
+- [ ] Documented local and remote configurations
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.9: Create .gitignore File
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 3 minutes
+
+**Checklist**:
+- [ ] Created `.gitignore`
+- [ ] Added data/ and logs/ to ignore
+- [ ] Added .env to ignore
+- [ ] Added Python cache files
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 1.10: Build and Start Docker Services
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 15 minutes
+
+**Checklist**:
+- [ ] Built Docker image successfully
+- [ ] Started ChromaDB container
+- [ ] Started RAG API container
+- [ ] Both containers running
+- [ ] Health check passing
+- [ ] GPU detected
+- [ ] ChromaDB connected
+- [ ] No errors in logs
+
+**Commands Run**:
+```bash
+docker-compose build
+docker-compose up -d
+curl http://localhost:8001/health
+```
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+# PHASE 2: Testing & Initial Indexing
+
+**Phase Status**: ⬜ Not Started
+**Started**: ___________
+**Completed**: ___________
+**Total Time**: ___________
+
+## Task 2.1: Test ChromaDB Connection
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 2 minutes
+
+**Checklist**:
+- [ ] ChromaDB heartbeat responds
+- [ ] Can list collections
+- [ ] No connection errors
+
+**Commands Run**:
+```bash
+curl http://localhost:8000/api/v1/heartbeat
+curl http://localhost:8000/api/v1/collections
+```
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 2.2: Test RAG API Health
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 3 minutes
+
+**Checklist**:
+- [ ] Status is "healthy"
+- [ ] GPU is available
+- [ ] GPU name detected
+- [ ] ChromaDB connected
+- [ ] Device is "cuda"
+
+**Health Response**:
+```json
+{
+  "status": "___________",
+  "gpu_available": ___________,
+  "gpu_name": "___________",
+  "chromadb_connected": ___________,
+  "device": "___________"
+}
+```
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 2.3: Index Small Test Dataset
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 5-10 minutes
+
+**Checklist**:
+- [ ] Indexing completed successfully
+- [ ] Files processed: ___________
+- [ ] Total chunks: ___________
+- [ ] Collection created: test_drought
+- [ ] No errors in logs
+
+**Results**:
+```json
+{
+  "files_processed": ___________,
+  "files_skipped": ___________,
+  "total_chunks": ___________
+}
+```
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 2.4: Test Search Functionality
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 10 minutes
+
+**Checklist**:
+- [ ] Query 1: "NDVI calculation" - returned results
+- [ ] Query 2: "machine learning model" - returned results
+- [ ] Query 3: "data preprocessing" - returned results
+- [ ] Scores are reasonable (0.5-1.0)
+- [ ] Metadata extracted correctly
+- [ ] File paths are correct
+
+**Sample Result Score**: ___________
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 2.5: Configure MCP Client for Claude Code
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 10 minutes
+
+**Checklist**:
+- [ ] MCP client runs without errors
+- [ ] Created .mcp.json in Claude Code config
+- [ ] Claude Code detects geo-rag tools
+- [ ] Can execute check_server_status
+- [ ] Can execute list_collections
+
+**Claude Code Config Path**: ___________
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 2.6: Test Complete Workflow via Claude Code
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 15 minutes
+
+**Checklist**:
+- [ ] "Check RAG server status" - works
+- [ ] "List all indexed collections" - works
+- [ ] "Search for NDVI calculations" - works
+- [ ] Results formatted properly
+- [ ] Geospatial metadata displayed
+- [ ] Can navigate to source files
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+# PHASE 3: Full Codebase Indexing
+
+**Phase Status**: ⬜ Not Started
+**Started**: ___________
+**Completed**: ___________
+**Total Time**: ___________
+
+## Task 3.1: Plan Collection Strategy
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 5 minutes
+
+**Decision**:
+- [ ] Multiple collections (recommended)
+- [ ] Single collection
+
+**Collections to Create**:
+1. [ ] doae_drought
+2. [ ] sugarcane_burn
+3. [ ] sugarcane_classify
+4. [ ] model_foresttype
+5. [ ] tor_full_codebase (optional)
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 3.2: Index Major Projects Individually
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 30-45 minutes
+
+### Project 1: DOAE Drought
+- **Status**: ⬜
+- **Files**: ___________
+- **Chunks**: ___________
+- **Time**: ___________
+
+### Project 2: Sugarcane Burn Scars
+- **Status**: ⬜
+- **Files**: ___________
+- **Chunks**: ___________
+- **Time**: ___________
+
+### Project 3: Sugarcane Classification
+- **Status**: ⬜
+- **Files**: ___________
+- **Chunks**: ___________
+- **Time**: ___________
+
+### Project 4: Forest Type Model
+- **Status**: ⬜
+- **Files**: ___________
+- **Chunks**: ___________
+- **Time**: ___________
+
+**Total Statistics**:
+- Total files: ___________
+- Total chunks: ___________
+- ChromaDB size: ___________
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 3.3: Index Full Codebase (Optional)
+- **Status**: ⬜ Not Started / ⬜ Skipped
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 2-4 hours
+
+**Checklist**:
+- [ ] Started full indexing
+- [ ] Monitored progress every hour
+- [ ] Indexing completed
+- [ ] Files processed: ___________
+- [ ] Total chunks: ___________
+- [ ] ChromaDB size: ___________
+- [ ] No errors
+
+**Progress Log**:
+| Time | Files Processed | Chunks | Notes |
+|------|----------------|--------|-------|
+| | | | |
+| | | | |
+| | | | |
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 3.4: Verify All Collections
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 10 minutes
+
+**Checklist**:
+- [ ] All collections listed successfully
+- [ ] Each collection is searchable
+- [ ] No search errors
+- [ ] Chunk counts are correct
+
+**Collections Verified**:
+| Collection | Chunks | Search Test | Status |
+|------------|--------|-------------|--------|
+| | | | ⬜ |
+| | | | ⬜ |
+| | | | ⬜ |
+| | | | ⬜ |
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+# PHASE 4: Network Access & Documentation
+
+**Phase Status**: ⬜ Not Started
+**Started**: ___________
+**Completed**: ___________
+**Total Time**: ___________
+
+## Task 4.1: Configure Network Access
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 10 minutes
+
+**Checklist**:
+- [ ] Found server IP address
+- [ ] Tested from another machine
+- [ ] Opened firewall port 8001
+- [ ] API accessible from network
+
+**Server IP**: ___________
+
+**Test Results**:
+```bash
+curl http://<SERVER_IP>:8001/health
+# Result: ___________
+```
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 4.2: Setup Client Machine Configuration
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 15 minutes per client
+
+**Client Machines Configured**:
+1. [ ] Machine: ___________ | IP: ___________ | Status: ___________
+2. [ ] Machine: ___________ | IP: ___________ | Status: ___________
+3. [ ] Machine: ___________ | IP: ___________ | Status: ___________
+
+**Checklist per Client**:
+- [ ] Installed dependencies (fastmcp, httpx)
+- [ ] Copied mcp_client.py
+- [ ] Created .mcp.json with server IP
+- [ ] Tested connection
+- [ ] Claude Code can access tools
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 4.3: Create Usage Documentation
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 30 minutes
+
+**Checklist**:
+- [ ] Created `doc/USAGE.md`
+- [ ] Documented start/stop procedures
+- [ ] Added search query examples
+- [ ] Added common geospatial queries
+- [ ] Added troubleshooting section
+- [ ] Reviewed by team member
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 4.4: Create Maintenance Guide
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 20 minutes
+
+**Checklist**:
+- [ ] Created `doc/MAINTENANCE.md`
+- [ ] Documented reindexing procedures
+- [ ] Documented backup procedures
+- [ ] Added monitoring guidelines
+- [ ] Added scaling considerations
+- [ ] Reviewed by team member
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 4.5: Add Basic Authentication (Optional)
+- **Status**: ⬜ Not Started / ⬜ Deferred
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 20 minutes
+
+**Decision**:
+- [ ] Implement now
+- [ ] Defer to production hardening
+
+**If Implemented**:
+- [ ] Updated rag_server.py with HTTPBasic
+- [ ] Added API_USERNAME and API_PASSWORD to .env
+- [ ] Tested authentication
+- [ ] Updated client configurations
+- [ ] Documented credentials securely
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+## Task 4.6: Create README for Project Root
+- **Status**: ⬜ Not Started
+- **Assignee**: ___________
+- **Started**: ___________
+- **Completed**: ___________
+- **Time Spent**: ___________
+- **Estimated**: 15 minutes
+
+**Checklist**:
+- [ ] Created `README.md`
+- [ ] Added project overview
+- [ ] Linked to detailed documentation
+- [ ] Added quick start section
+- [ ] Added architecture diagram
+- [ ] Reviewed formatting
+
+**Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+# FINAL CHECKLIST
+
+## All Phases Complete
+- [ ] Phase 1: Infrastructure (10/10 tasks)
+- [ ] Phase 2: Testing (6/6 tasks)
+- [ ] Phase 3: Full Indexing (4/4 tasks)
+- [ ] Phase 4: Network & Docs (6/6 tasks)
+
+## System Verification
+- [ ] All Docker containers running
+- [ ] GPU working correctly
+- [ ] ChromaDB persisting data
+- [ ] All collections searchable
+- [ ] Network access configured
+- [ ] Client machines connected
+- [ ] Documentation complete
+
+## Performance Metrics
+- **Total Files Indexed**: ___________
+- **Total Chunks**: ___________
+- **ChromaDB Size**: ___________
+- **Average Search Time**: ___________
+- **GPU Utilization**: ___________
+
+## Known Issues
+```
+___________________________________________________________________________
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+## Future Improvements
+- [ ] Incremental indexing
+- [ ] Web UI for search
+- [ ] Monitoring dashboard
+- [ ] Migration to Qdrant (if needed)
+- [ ] Production hardening
+  - [ ] HTTPS/TLS
+  - [ ] JWT authentication
+  - [ ] Rate limiting
+  - [ ] Backup automation
+
+---
+
+# PROJECT SIGN-OFF
+
+**Project Completed**: ___________ (Date)
+**Signed Off By**: ___________
+**Status**: ⬜ Development | ⬜ Testing | ⬜ Production
+
+**Final Notes**:
+```
+___________________________________________________________________________
+___________________________________________________________________________
+___________________________________________________________________________
+___________________________________________________________________________
+```
+
+---
+
+**Document Version**: 1.0
+**Last Updated**: ___________
+**Maintained By**: ___________
