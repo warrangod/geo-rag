@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "geo-rag": {
-      "command": "python",
+      "command": "/fs1/tor_project/geo-rag/venv_mcp/bin/python",
       "args": [
         "/fs1/tor_project/geo-rag/mcp_client.py"
       ],

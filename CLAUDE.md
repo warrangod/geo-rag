@@ -65,6 +65,20 @@ Two deployment patterns are documented:
   - Configuration file templates
   - Troubleshooting quick fixes
 
+- `task-breakdown/IMPLEMENTATION_TASKS.md`: Detailed implementation task breakdown
+  - Phase-by-phase implementation steps with code samples
+  - Complete file contents for all configuration files
+  - Validation commands and expected outputs
+  - Time estimates for each task
+  - Comprehensive checklists and success criteria
+
+- `task-breakdown/TASK_TRACKER.md`: Project progress tracking document
+  - Real-time task status and progress monitoring
+  - Actual vs. estimated time tracking
+  - Phase completion checklists
+  - Issue tracking and resolution notes
+  - Performance metrics and system verification
+
 ## Key Technical Details
 
 ### Supported Code Languages
@@ -113,6 +127,7 @@ For geospatial codebases:
 - Keep code examples complete and executable (not snippets)
 - Include absolute paths in configuration examples with clear instructions to update them
 - Test all command sequences before documenting
+- **Update `task-breakdown/TASK_TRACKER.md` after completing any phase** - Record completion times, actual vs. estimated time, issues encountered, and update progress percentages
 
 ### Configuration Requirements
 
