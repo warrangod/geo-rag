@@ -63,13 +63,13 @@ curl -X DELETE http://localhost:8001/collection/drought
 curl -X POST http://localhost:8001/index \
   -H "Content-Type: application/json" \
   -d '{
-    "directory": "/code/doae_drought_project",
+    "directory": "/code/your_project",
     "collection": "drought"
   }'
 
 # Method 2: Via MCP tools in Claude Code
 mcp__geo-rag__index_codebase(
-    "/code/doae_drought_project",
+    "/code/your_project",
     "drought"
 )
 ```
@@ -82,7 +82,7 @@ mcp__geo-rag__index_codebase(
 
 # Configuration
 COLLECTIONS=(
-  "drought:/code/doae_drought_project:/code/drought_disaster:/code/model_drought_v2:/code/model_drought_v3"
+  "drought:/code/your_project:/code/drought_disaster:/code/model_drought_v2:/code/model_drought_v3"
   "burnscars:/code/burnscars_models:/code/hotspot_burn_areas"
   "sugarcane:/code/sugarcane_burn_scars:/code/sugarcane_classification"
   "foresttype:/code/model_foresttype:/code/model_foresttype_v2"
@@ -187,7 +187,7 @@ echo "Backup completed: $BACKUP_DIR"
 # Configuration
 BACKUP_ROOT="/backup/georag"
 RETENTION_DAYS=30
-PROJECT_DIR="/fs1/tor_project/geo-rag"
+PROJECT_DIR="/path/to/geo-rag"
 
 # Create backup directory
 BACKUP_DATE=$(date +%Y%m%d_%H%M%S)
@@ -226,10 +226,10 @@ echo "[$(date)] Old backups cleaned (retention: ${RETENTION_DAYS} days)" | tee -
 crontab -e
 
 # Add backup schedule (daily at 2 AM)
-0 2 * * * /fs1/tor_project/geo-rag/scripts/backup-chromadb.sh
+0 2 * * * /path/to/geo-rag/scripts/backup-chromadb.sh
 
 # Weekly backup (Sundays at 3 AM)
-0 3 * * 0 /fs1/tor_project/geo-rag/scripts/backup-chromadb.sh
+0 3 * * 0 /path/to/geo-rag/scripts/backup-chromadb.sh
 ```
 
 ### Configuration Backup
@@ -285,7 +285,7 @@ curl http://localhost:8001/collections
 # Configuration
 API_URL="http://localhost:8001/health"
 CHROMA_URL="http://localhost:8000/api/v2/heartbeat"
-LOG_FILE="/fs1/tor_project/geo-rag/logs/health.log"
+LOG_FILE="/path/to/geo-rag/logs/health.log"
 
 # Check RAG API
 RAG_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$API_URL")
@@ -320,7 +320,7 @@ fi
 crontab -e
 
 # Run health check every 15 minutes
-*/15 * * * * /fs1/tor_project/geo-rag/scripts/health-check.sh
+*/15 * * * * /path/to/geo-rag/scripts/health-check.sh
 ```
 
 ### Performance Monitoring

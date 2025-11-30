@@ -20,7 +20,7 @@
 
 ### Start Services
 ```bash
-cd /fs1/tor_project/geo-rag
+cd /path/to/geo-rag
 docker-compose up -d
 ```
 
@@ -57,7 +57,7 @@ docker-compose stop
 
 ```bash
 # Navigate to project directory
-cd /fs1/tor_project/geo-rag
+cd /path/to/geo-rag
 
 # Start Docker containers (detached mode)
 docker-compose up -d
@@ -284,7 +284,7 @@ curl -X DELETE http://localhost:8001/collection/drought
 curl -X POST http://localhost:8001/index \
   -H "Content-Type: application/json" \
   -d '{
-    "directory": "/code/doae_drought_project",
+    "directory": "/code/your_project",
     "collection": "drought"
   }'
 ```

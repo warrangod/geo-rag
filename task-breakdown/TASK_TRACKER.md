@@ -362,7 +362,7 @@ ChromaDB connection verified successfully.
   "files_processed": 12,
   "files_skipped": 0,
   "total_chunks": 457,
-  "directory": "/code/doae_drought_project"
+  "directory": "/code/your_project"
 }
 ```
 
@@ -443,8 +443,8 @@ User needs to:
 2. Restart Claude Code to load the MCP server
 3. Verify tools appear in Claude Code interface
 
-Configuration ready at: /fs1/tor_project/geo-rag/.mcp.json.example
-Documentation: /fs1/tor_project/geo-rag/doc/MCP_CLAUDE_CODE_SETUP.md
+Configuration ready at: /path/to/geo-rag/.mcp.json.example
+Documentation: /path/to/geo-rag/doc/MCP_CLAUDE_CODE_SETUP.md
 ```
 
 ---
@@ -745,11 +745,11 @@ All collections ready for production use via MCP tools
 - [x] Created documentation for firewall configuration
 - [x] API accessible from network (verified via server IP)
 
-**Server IP**: 172.16.99.29 (primary), 172.23.68.87 (alternate)
+**Server IP**: YOUR_SERVER_IP (primary), YOUR_SERVER_IP_ALT (alternate)
 
 **Test Results**:
 ```bash
-curl http://172.16.99.29:8001/health
+curl http://YOUR_SERVER_IP:8001/health
 # Result: {"status":"healthy","chromadb_connected":true,...}
 # ✅ RAG API accessible via network IP
 # ✅ ChromaDB accessible via network IP
@@ -762,7 +762,7 @@ Created comprehensive network access documentation:
 - doc/NETWORK_ACCESS_SETUP.md with full setup guide
 - scripts/test_network_access.sh for testing connectivity
 - Both services (RAG API:8001, ChromaDB:8000) listening on 0.0.0.0
-- Services accessible via network IP (172.16.99.29)
+- Services accessible via network IP (YOUR_SERVER_IP)
 - Documented firewall configuration for UFW, firewalld, and iptables
 - Documented client configuration for MCP
 - Security considerations included
@@ -802,7 +802,7 @@ Created comprehensive client setup resources:
   * Checks Python version
   * Creates venv and installs dependencies
   * Creates MCP client with server IP
-  * Tests connection to server (172.16.99.29:8001)
+  * Tests connection to server (YOUR_SERVER_IP:8001)
   * Generates Claude Code configuration
   * Provides step-by-step instructions
 

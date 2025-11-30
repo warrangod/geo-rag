@@ -28,7 +28,7 @@ Implementation Plan: RAG System for Legacy Geospatial Code
 
  1.1 Create Project Structure
 
- /fs1/tor_project/geo-rag/
+ /path/to/geo-rag/
  ├── docker-compose.yml       # Docker services config
  ├── Dockerfile               # RAG API server image
  ├── requirements.txt         # Python dependencies
@@ -77,7 +77,7 @@ Implementation Plan: RAG System for Legacy Geospatial Code
 
  2.1 Start Services
 
- cd /fs1/tor_project/geo-rag
+ cd /path/to/geo-rag
  docker-compose up -d
  docker-compose logs -f  # Monitor startup
 
@@ -87,7 +87,7 @@ Implementation Plan: RAG System for Legacy Geospatial Code
  # Example: doae_drought_project (~12 Python files)
  curl -X POST http://localhost:8001/index \
    -H "Content-Type: application/json" \
-   -d '{"directory": "/code/doae_drought_project", "collection": "test_collection"}'
+   -d '{"directory": "/code/your_project", "collection": "test_collection"}'
 
  2.3 Configure Claude Code
 
@@ -96,7 +96,7 @@ Implementation Plan: RAG System for Legacy Geospatial Code
    "mcpServers": {
      "geo-rag": {
        "command": "python",
-       "args": ["/fs1/tor_project/geo-rag/mcp_client.py"]
+       "args": ["/path/to/geo-rag/mcp_client.py"]
      }
    }
  }
@@ -225,7 +225,7 @@ Implementation Plan: RAG System for Legacy Geospatial Code
  Quick Start Commands
 
  # 1. Create project structure
- cd /fs1/tor_project/geo-rag
+ cd /path/to/geo-rag
  mkdir -p data/chroma_data
 
  # 2. Create all files (Dockerfile, docker-compose.yml, etc.)
@@ -244,7 +244,7 @@ Implementation Plan: RAG System for Legacy Geospatial Code
  curl -X POST http://localhost:8001/index \
    -H "Content-Type: application/json" \
    -d '{
-     "directory": "/code/doae_drought_project",
+     "directory": "/code/your_project",
      "collection": "test"
    }'
 

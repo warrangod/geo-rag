@@ -51,7 +51,7 @@ Instead of keyword searches, ask natural language questions like:
 
 ```bash
 # Clone and navigate to project
-cd /fs1/tor_project/geo-rag
+cd /path/to/geo-rag
 
 # Start ChromaDB and RAG API server
 docker-compose up -d

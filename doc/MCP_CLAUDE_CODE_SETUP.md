@@ -6,7 +6,7 @@ This guide explains how to configure Claude Code to use the GeoRAG MCP server fo
 ## Prerequisites
 - RAG server running (`docker-compose up -d`)
 - MCP client dependencies installed (fastmcp, httpx)
-- Virtual environment created at `/fs1/tor_project/geo-rag/venv_mcp/`
+- Virtual environment created at `/path/to/geo-rag/venv_mcp/`
 
 ## Configuration Steps
 
@@ -16,7 +16,7 @@ According to the official Claude Code documentation, MCP servers can be configur
 
 **Project-scoped** (Recommended - Shared with team via version control):
 ```bash
-/fs1/tor_project/geo-rag/.mcp.json
+/path/to/geo-rag/.mcp.json
 ```
 
 **User-scoped** (Available across all projects):
@@ -28,15 +28,15 @@ According to the official Claude Code documentation, MCP servers can be configur
 
 ### Step 2: GeoRAG Server Configuration (Already Created)
 
-The configuration file has been created at `/fs1/tor_project/geo-rag/.mcp.json`:
+The configuration file has been created at `/path/to/geo-rag/.mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "geo-rag": {
-      "command": "/fs1/tor_project/geo-rag/venv_mcp/bin/python",
+      "command": "/path/to/geo-rag/venv_mcp/bin/python",
       "args": [
-        "/fs1/tor_project/geo-rag/mcp_client.py"
+        "/path/to/geo-rag/mcp_client.py"
       ],
       "env": {
         "RAG_SERVER_URL": "http://localhost:8001",
@@ -165,7 +165,7 @@ Expected response:
 **Verify manually:**
 ```bash
 # Test MCP client directly
-/fs1/tor_project/geo-rag/venv_mcp/bin/python /fs1/tor_project/geo-rag/mcp_client.py
+/path/to/geo-rag/venv_mcp/bin/python /path/to/geo-rag/mcp_client.py
 ```
 
 ### Issue: "Cannot connect to RAG server"
@@ -271,4 +271,4 @@ After successful configuration:
 
 - FastMCP Documentation: https://gofastmcp.com
 - MCP Specification: https://modelcontextprotocol.io
-- Project Documentation: `/fs1/tor_project/geo-rag/doc/`
+- Project Documentation: `/path/to/geo-rag/doc/`

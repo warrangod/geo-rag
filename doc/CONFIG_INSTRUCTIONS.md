@@ -15,7 +15,7 @@ If using Claude Code on the same machine as the RAG server:
      "mcpServers": {
        "geo-rag": {
          "command": "python",
-         "args": ["/fs1/tor_project/geo-rag/mcp_client.py"],
+         "args": ["/path/to/geo-rag/mcp_client.py"],
          "env": {
            "RAG_SERVER_URL": "http://localhost:8001"
          }

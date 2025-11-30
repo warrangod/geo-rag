@@ -6,8 +6,8 @@
 
 ## Server Information
 
-**Primary Server IP**: `172.16.99.29`
-**Alternate IP**: `172.23.68.87`
+**Primary Server IP**: `YOUR_SERVER_IP`
+**Alternate IP**: `YOUR_SERVER_IP_ALT`
 **Hostname**: Run `hostname` on server to verify
 
 **Services**:
@@ -42,7 +42,7 @@ sudo firewall-cmd --reload
 
 ```bash
 # Test connection from client
-curl http://172.16.99.29:8001/health
+curl http://YOUR_SERVER_IP:8001/health
 
 # Expected response:
 # {"status":"healthy","chromadb_connected":true,...}
@@ -125,12 +125,12 @@ curl http://localhost:8001/health
 curl http://127.0.0.1:8001/health
 
 # From another machine on the network
-curl http://172.16.99.29:8001/health
+curl http://YOUR_SERVER_IP:8001/health
 
 # If blocked, check:
 # - Firewall rules: sudo ufw status
 # - SELinux: getenforce (should be Permissive or Disabled)
-# - Network connectivity: ping 172.16.99.29
+# - Network connectivity: ping YOUR_SERVER_IP
 ```
 
 ### 4. Security Considerations
@@ -168,7 +168,7 @@ nano mcp_client.py
 RAG_SERVER_URL = "http://localhost:8001"
 
 # To:
-RAG_SERVER_URL = "http://172.16.99.29:8001"
+RAG_SERVER_URL = "http://YOUR_SERVER_IP:8001"
 
 # 4. Test connection
 source venv_mcp/bin/activate
@@ -191,7 +191,7 @@ import httpx
 from fastmcp import FastMCP
 
 # Remote server configuration
-RAG_SERVER_URL = "http://172.16.99.29:8001"  # Update with your server IP
+RAG_SERVER_URL = "http://YOUR_SERVER_IP:8001"  # Update with your server IP
 REQUEST_TIMEOUT = 30.0
 
 # Rest of the file is identical to mcp_client.py
@@ -202,7 +202,7 @@ REQUEST_TIMEOUT = 30.0
 
 ```bash
 # Set environment variable
-export RAG_SERVER_URL="http://172.16.99.29:8001"
+export RAG_SERVER_URL="http://YOUR_SERVER_IP:8001"
 
 # Update mcp_client.py to read from environment
 import os
@@ -216,13 +216,13 @@ Create `config/client_config.json`:
 ```json
 {
   "rag_server": {
-    "host": "172.16.99.29",
+    "host": "YOUR_SERVER_IP",
     "port": 8001,
     "protocol": "http",
     "timeout": 30
   },
   "chromadb": {
-    "host": "172.16.99.29",
+    "host": "YOUR_SERVER_IP",
     "port": 8000,
     "protocol": "http"
   }
@@ -263,7 +263,7 @@ Each client needs to update their `.mcp.json` configuration.
         "/path/to/geo-rag/mcp_client_remote.py"
       ],
       "env": {
-        "RAG_SERVER_URL": "http://172.16.99.29:8001"
+        "RAG_SERVER_URL": "http://YOUR_SERVER_IP:8001"
       }
     }
   }
@@ -279,7 +279,7 @@ Each client needs to update their `.mcp.json` configuration.
       "command": "/path/to/venv_mcp/bin/python",
       "args": ["/path/to/geo-rag/mcp_client.py"],
       "env": {
-        "RAG_SERVER_URL": "http://172.16.99.29:8001"
+        "RAG_SERVER_URL": "http://YOUR_SERVER_IP:8001"
       }
     }
   }
@@ -298,7 +298,7 @@ Create `scripts/test_network_access.sh`:
 #!/bin/bash
 # Test network access to GeoRAG server
 
-SERVER_IP="172.16.99.29"
+SERVER_IP="YOUR_SERVER_IP"
 RAG_PORT="8001"
 CHROMA_PORT="8000"
 
@@ -383,13 +383,13 @@ sudo ufw status
 sudo firewall-cmd --list-all
 
 # 2. Test connectivity
-ping 172.16.99.29
+ping YOUR_SERVER_IP
 
 # 3. Check routing
-traceroute 172.16.99.29
+traceroute YOUR_SERVER_IP
 
 # 4. Verify no intermediate firewalls blocking ports
-telnet 172.16.99.29 8001
+telnet YOUR_SERVER_IP 8001
 ```
 
 ### Issue: SELinux Blocking (RHEL/CentOS)
@@ -433,7 +433,7 @@ For organizations with multiple locations or offices:
 ```bash
 # Server behind VPN
 # Clients connect via VPN and use internal IP
-RAG_SERVER_URL="http://172.16.99.29:8001"
+RAG_SERVER_URL="http://YOUR_SERVER_IP:8001"
 
 # Advantages:
 # - Secure encrypted connection
@@ -445,7 +445,7 @@ RAG_SERVER_URL="http://172.16.99.29:8001"
 
 ```bash
 # On client machine
-ssh -L 8001:localhost:8001 user@172.16.99.29
+ssh -L 8001:localhost:8001 user@YOUR_SERVER_IP
 
 # Use localhost in client config
 RAG_SERVER_URL="http://localhost:8001"
@@ -521,7 +521,7 @@ For each client machine:
 - [ ] Install dependencies: `pip install fastmcp httpx`
 - [ ] Copy `mcp_client.py` (or create `mcp_client_remote.py`)
 - [ ] Update `RAG_SERVER_URL` to server IP
-- [ ] Test connection: `curl http://172.16.99.29:8001/health`
+- [ ] Test connection: `curl http://YOUR_SERVER_IP:8001/health`
 - [ ] Update `.mcp.json` for Claude Code
 - [ ] Restart Claude Code
 - [ ] Verify MCP tools available: `mcp__geo-rag__check_server_status()`
@@ -530,9 +530,9 @@ For each client machine:
 
 ## Reference
 
-**Server**: 172.16.99.29:8001
-**Primary IP**: 172.16.99.29
-**Alternate IP**: 172.23.68.87
+**Server**: YOUR_SERVER_IP:8001
+**Primary IP**: YOUR_SERVER_IP
+**Alternate IP**: YOUR_SERVER_IP_ALT
 **RAG API**: Port 8001
 **ChromaDB**: Port 8000
 

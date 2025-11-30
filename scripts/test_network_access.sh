@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test network access to GeoRAG server
 
-SERVER_IP="172.16.99.29"
+SERVER_IP="YOUR_SERVER_IP"
 RAG_PORT="8001"
 CHROMA_PORT="8000"
 

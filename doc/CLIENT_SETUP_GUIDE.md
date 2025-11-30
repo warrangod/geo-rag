@@ -10,14 +10,14 @@
 
 ```bash
 # Download and run setup script
-curl -O http://172.16.99.29:8001/static/setup_client.sh
+curl -O http://YOUR_SERVER_IP:8001/static/setup_client.sh
 chmod +x setup_client.sh
 
 # Run with default server IP
 ./setup_client.sh
 
 # Or specify server IP
-RAG_SERVER_IP=172.16.99.29 ./setup_client.sh
+RAG_SERVER_IP=YOUR_SERVER_IP ./setup_client.sh
 ```
 
 **What the script does**:
@@ -96,7 +96,7 @@ import httpx
 from fastmcp import FastMCP
 
 # Server configuration
-RAG_SERVER_URL = os.getenv("RAG_SERVER_URL", "http://172.16.99.29:8001")
+RAG_SERVER_URL = os.getenv("RAG_SERVER_URL", "http://YOUR_SERVER_IP:8001")
 REQUEST_TIMEOUT = 30.0
 
 # Initialize MCP server
@@ -195,7 +195,7 @@ chmod +x mcp_client.py
 
 ```bash
 # Test RAG server
-curl http://172.16.99.29:8001/health
+curl http://YOUR_SERVER_IP:8001/health
 
 # Expected response:
 # {"status":"healthy","chromadb_connected":true,...}
@@ -204,7 +204,7 @@ curl http://172.16.99.29:8001/health
 If connection fails, verify:
 - Server is running: `docker-compose ps`
 - Firewall allows port 8001
-- Network connectivity: `ping 172.16.99.29`
+- Network connectivity: `ping YOUR_SERVER_IP`
 
 ### Step 6: Test MCP Client
 
@@ -213,7 +213,7 @@ If connection fails, verify:
 source venv_mcp/bin/activate
 
 # Set server URL
-export RAG_SERVER_URL="http://172.16.99.29:8001"
+export RAG_SERVER_URL="http://YOUR_SERVER_IP:8001"
 
 # Test MCP client
 python3 mcp_client.py
@@ -243,7 +243,7 @@ Create or edit `~/.config/claude-code/.mcp.json`:
         "/absolute/path/to/mcp_client.py"
       ],
       "env": {
-        "RAG_SERVER_URL": "http://172.16.99.29:8001"
+        "RAG_SERVER_URL": "http://YOUR_SERVER_IP:8001"
       }
     }
   }
@@ -271,7 +271,7 @@ Example:
         "/home/username/geo-rag-client/mcp_client.py"
       ],
       "env": {
-        "RAG_SERVER_URL": "http://172.16.99.29:8001"
+        "RAG_SERVER_URL": "http://YOUR_SERVER_IP:8001"
       }
     }
   }
@@ -307,7 +307,7 @@ Use this checklist for each new client machine:
 
 - [ ] **Prerequisites**
   - [ ] Python 3.9+ installed
-  - [ ] Can access server IP (172.16.99.29)
+  - [ ] Can access server IP (YOUR_SERVER_IP)
   - [ ] Claude Code installed
 
 - [ ] **Setup**
@@ -320,7 +320,7 @@ Use this checklist for each new client machine:
   - [ ] Made script executable: `chmod +x`
 
 - [ ] **Testing**
-  - [ ] Server accessible: `curl http://172.16.99.29:8001/health`
+  - [ ] Server accessible: `curl http://YOUR_SERVER_IP:8001/health`
   - [ ] MCP client runs: `python3 mcp_client.py`
   - [ ] No errors in output
 
@@ -364,7 +364,7 @@ Create `playbook.yml`:
 - name: Setup GeoRAG Client
   hosts: clients
   vars:
-    rag_server_ip: "172.16.99.29"
+    rag_server_ip: "YOUR_SERVER_IP"
     rag_server_port: 8001
     install_dir: "{{ ansible_env.HOME }}/geo-rag-client"
 
@@ -454,15 +454,15 @@ pip install fastmcp httpx
 
 ```bash
 # 1. Test network connectivity
-ping 172.16.99.29
+ping YOUR_SERVER_IP
 
 # 2. Test port accessibility
-telnet 172.16.99.29 8001
+telnet YOUR_SERVER_IP 8001
 # OR
-nc -zv 172.16.99.29 8001
+nc -zv YOUR_SERVER_IP 8001
 
 # 3. Test HTTP endpoint
-curl -v http://172.16.99.29:8001/health
+curl -v http://YOUR_SERVER_IP:8001/health
 
 # 4. Check firewall on client
 sudo ufw status
@@ -492,10 +492,10 @@ python3 mcp_client.py
 
 ```bash
 # 1. Verify server has collections
-curl http://172.16.99.29:8001/collections
+curl http://YOUR_SERVER_IP:8001/collections
 
 # 2. Test search via API
-curl -X POST http://172.16.99.29:8001/search \
+curl -X POST http://YOUR_SERVER_IP:8001/search \
   -H "Content-Type: application/json" \
   -d '{"query": "NDVI", "top_k": 5}'
 
@@ -514,10 +514,10 @@ For remote access over SSH:
 
 ```bash
 # On client machine, create SSH tunnel
-ssh -L 8001:localhost:8001 user@172.16.99.29
+ssh -L 8001:localhost:8001 user@YOUR_SERVER_IP
 
 # Keep tunnel running in background
-ssh -fN -L 8001:localhost:8001 user@172.16.99.29
+ssh -fN -L 8001:localhost:8001 user@YOUR_SERVER_IP
 
 # Update RAG_SERVER_URL to use localhost
 export RAG_SERVER_URL="http://localhost:8001"
@@ -544,7 +544,7 @@ Create user-specific config:
 # Each user creates their own config
 mkdir -p ~/.config/geo-rag
 cat > ~/.config/geo-rag/client.conf << EOF
-RAG_SERVER_URL=http://172.16.99.29:8001
+RAG_SERVER_URL=http://YOUR_SERVER_IP:8001
 REQUEST_TIMEOUT=30
 DEFAULT_COLLECTION=drought
 DEFAULT_TOP_K=5
@@ -562,7 +562,7 @@ EOF
 ```bash
 # Pull latest version from server
 cd ~/geo-rag-client
-curl -O http://172.16.99.29:8001/static/mcp_client.py
+curl -O http://YOUR_SERVER_IP:8001/static/mcp_client.py
 chmod +x mcp_client.py
 
 # Restart Claude Code to load changes
@@ -608,7 +608,7 @@ rm ~/.config/claude-code/.mcp.json
 - Usage Guide: `doc/USAGE.md`
 - Maintenance: `doc/MAINTENANCE.md`
 
-**Server IP**: 172.16.99.29
+**Server IP**: YOUR_SERVER_IP
 **RAG API Port**: 8001
 **ChromaDB Port**: 8000 (usually not needed for clients)
 

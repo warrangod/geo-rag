@@ -17,7 +17,7 @@ This document breaks down the RAG system implementation into detailed, actionabl
 **Steps**:
 ```bash
 # Navigate to project root
-cd /fs1/tor_project/geo-rag
+cd /path/to/geo-rag
 
 # Create directory structure
 mkdir -p data/chroma_data
@@ -30,7 +30,7 @@ tree -L 2 .
 
 **Expected Output**:
 ```
-/fs1/tor_project/geo-rag/
+/path/to/geo-rag/
 ├── data/
 │   └── chroma_data/
 ├── logs/
@@ -58,7 +58,7 @@ tree -L 2 .
 
 **Action**: Create `requirements.txt`
 
-**File Location**: `/fs1/tor_project/geo-rag/requirements.txt`
+**File Location**: `/path/to/geo-rag/requirements.txt`
 
 **File Content**:
 ```txt
@@ -104,7 +104,7 @@ pip install --dry-run -r requirements.txt
 
 **Action**: Create `.env.example`
 
-**File Location**: `/fs1/tor_project/geo-rag/.env.example`
+**File Location**: `/path/to/geo-rag/.env.example`
 
 **File Content**:
 ```bash
@@ -157,7 +157,7 @@ cp .env.example .env
 
 **Action**: Create `docker-compose.yml`
 
-**File Location**: `/fs1/tor_project/geo-rag/docker-compose.yml`
+**File Location**: `/path/to/geo-rag/docker-compose.yml`
 
 **File Content**:
 ```yaml
@@ -244,7 +244,7 @@ docker-compose config
 
 **Action**: Create `Dockerfile`
 
-**File Location**: `/fs1/tor_project/geo-rag/Dockerfile`
+**File Location**: `/path/to/geo-rag/Dockerfile`
 
 **File Content**:
 ```dockerfile
@@ -301,7 +301,7 @@ docker build --no-cache -t geo-rag-api-test -f Dockerfile . --dry-run 2>&1 | gre
 
 **Action**: Create `rag_server.py`
 
-**File Location**: `/fs1/tor_project/geo-rag/rag_server.py`
+**File Location**: `/path/to/geo-rag/rag_server.py`
 
 **File Content**:
 ```python
@@ -802,7 +802,7 @@ python -c "import fastapi, chromadb, sentence_transformers; print('OK')"
 
 **Action**: Create `mcp_client.py`
 
-**File Location**: `/fs1/tor_project/geo-rag/mcp_client.py`
+**File Location**: `/path/to/geo-rag/mcp_client.py`
 
 **File Content**:
 ```python
@@ -1075,7 +1075,7 @@ chmod +x mcp_client.py
 
 **Action**: Create `.mcp.json.example`
 
-**File Location**: `/fs1/tor_project/geo-rag/.mcp.json.example`
+**File Location**: `/path/to/geo-rag/.mcp.json.example`
 
 **File Content**:
 ```json
@@ -1084,7 +1084,7 @@ chmod +x mcp_client.py
     "geo-rag": {
       "command": "python",
       "args": [
-        "/fs1/tor_project/geo-rag/mcp_client.py"
+        "/path/to/geo-rag/mcp_client.py"
       ],
       "env": {
         "RAG_SERVER_URL": "http://localhost:8001"
@@ -1097,7 +1097,7 @@ chmod +x mcp_client.py
 **Instructions for Users**:
 Create a separate file `CONFIG_INSTRUCTIONS.md`:
 
-**File Location**: `/fs1/tor_project/geo-rag/doc/CONFIG_INSTRUCTIONS.md`
+**File Location**: `/path/to/geo-rag/doc/CONFIG_INSTRUCTIONS.md`
 
 **File Content**:
 ```markdown
@@ -1118,7 +1118,7 @@ If using Claude Code on the same machine as the RAG server:
      "mcpServers": {
        "geo-rag": {
          "command": "python",
-         "args": ["/fs1/tor_project/geo-rag/mcp_client.py"],
+         "args": ["/path/to/geo-rag/mcp_client.py"],
          "env": {
            "RAG_SERVER_URL": "http://localhost:8001"
          }
@@ -1180,7 +1180,7 @@ Test with: "Check RAG server status"
 
 **Action**: Create `.gitignore`
 
-**File Location**: `/fs1/tor_project/geo-rag/.gitignore`
+**File Location**: `/path/to/geo-rag/.gitignore`
 
 **File Content**:
 ```
@@ -1231,7 +1231,7 @@ Thumbs.db
 
 **Steps**:
 ```bash
-cd /fs1/tor_project/geo-rag
+cd /path/to/geo-rag
 
 # Build the RAG API image
 docker-compose build --no-cache
@@ -1379,7 +1379,7 @@ docker-compose logs -f rag-api
   "files_processed": 12,
   "files_skipped": 0,
   "total_chunks": 50-100,
-  "directory": "/code/doae_drought_project"
+  "directory": "/code/your_project"
 }
 ```
 
@@ -1445,7 +1445,7 @@ curl -X POST http://localhost:8001/search \
 [
   {
     "content": "...(code snippet)...",
-    "file_path": "/code/doae_drought_project/src/...",
+    "file_path": "/code/your_project/src/...",
     "start_line": 45,
     "end_line": 89,
     "score": 0.85,
@@ -1485,7 +1485,7 @@ pip install fastmcp httpx
 
 **Step 2: Test MCP client standalone**
 ```bash
-cd /fs1/tor_project/geo-rag
+cd /path/to/geo-rag
 
 # Test direct execution
 python mcp_client.py
@@ -1841,7 +1841,7 @@ pip install fastmcp httpx
 **Step 2: Copy MCP client**
 ```bash
 # From server, copy mcp_client.py to client
-scp user@<SERVER_IP>:/fs1/tor_project/geo-rag/mcp_client.py ~/mcp_client.py
+scp user@<SERVER_IP>:/path/to/geo-rag/mcp_client.py ~/mcp_client.py
 ```
 
 **Step 3: Create .mcp.json**
@@ -1880,7 +1880,7 @@ python ~/mcp_client.py
 
 **Action**: Create `doc/USAGE.md`
 
-**File Location**: `/fs1/tor_project/geo-rag/doc/USAGE.md`
+**File Location**: `/path/to/geo-rag/doc/USAGE.md`
 
 **File Content**: (See separate file - comprehensive usage guide with examples)
 
@@ -1901,7 +1901,7 @@ python ~/mcp_client.py
 
 **Action**: Create `doc/MAINTENANCE.md`
 
-**File Location**: `/fs1/tor_project/geo-rag/doc/MAINTENANCE.md`
+**File Location**: `/path/to/geo-rag/doc/MAINTENANCE.md`
 
 **Key Sections**:
 - Reindexing after code updates
@@ -1964,7 +1964,7 @@ API_PASSWORD=your_secure_password
 
 **Action**: Create `README.md`
 
-**File Location**: `/fs1/tor_project/geo-rag/README.md`
+**File Location**: `/path/to/geo-rag/README.md`
 
 **Content**: Quick overview with links to detailed docs
 

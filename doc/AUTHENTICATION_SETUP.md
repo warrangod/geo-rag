@@ -130,7 +130,7 @@ async with httpx.AsyncClient(
 
 ```bash
 # Client machine .env
-RAG_SERVER_URL=http://172.16.99.29:8001
+RAG_SERVER_URL=http://YOUR_SERVER_IP:8001
 API_USERNAME=georag_user
 API_PASSWORD=secure_password_here
 ```
@@ -144,7 +144,7 @@ API_PASSWORD=secure_password_here
       "command": "/path/to/venv_mcp/bin/python",
       "args": ["/path/to/mcp_client.py"],
       "env": {
-        "RAG_SERVER_URL": "http://172.16.99.29:8001",
+        "RAG_SERVER_URL": "http://YOUR_SERVER_IP:8001",
         "API_USERNAME": "georag_user",
         "API_PASSWORD": "secure_password_here"
       }
@@ -157,14 +157,14 @@ API_PASSWORD=secure_password_here
 
 ```bash
 # Test without credentials (should fail)
-curl http://172.16.99.29:8001/search \
+curl http://YOUR_SERVER_IP:8001/search \
   -H "Content-Type: application/json" \
   -d '{"query": "test"}'
 # Expected: 401 Unauthorized
 
 # Test with credentials (should succeed)
 curl -u georag_user:secure_password_here \
-  http://172.16.99.29:8001/search \
+  http://YOUR_SERVER_IP:8001/search \
   -H "Content-Type: application/json" \
   -d '{"query": "test", "top_k": 1}'
 # Expected: Search results
@@ -259,7 +259,7 @@ async with httpx.AsyncClient(
 
 ```bash
 # Client machine .env
-RAG_SERVER_URL=http://172.16.99.29:8001
+RAG_SERVER_URL=http://YOUR_SERVER_IP:8001
 API_KEY=Kz8x9Y2p_vQ1rT3mN4sL7wE6uA5hJ8bC9dF0gH1iK2jM3n
 ```
 
@@ -270,7 +270,7 @@ API_KEY=Kz8x9Y2p_vQ1rT3mN4sL7wE6uA5hJ8bC9dF0gH1iK2jM3n
   "mcpServers": {
     "geo-rag": {
       "env": {
-        "RAG_SERVER_URL": "http://172.16.99.29:8001",
+        "RAG_SERVER_URL": "http://YOUR_SERVER_IP:8001",
         "API_KEY": "Kz8x9Y2p_vQ1rT3mN4sL7wE6uA5hJ8bC9dF0gH1iK2jM3n"
       }
     }
@@ -282,13 +282,13 @@ API_KEY=Kz8x9Y2p_vQ1rT3mN4sL7wE6uA5hJ8bC9dF0gH1iK2jM3n
 
 ```bash
 # Test without API key (should fail)
-curl http://172.16.99.29:8001/search \
+curl http://YOUR_SERVER_IP:8001/search \
   -H "Content-Type: application/json" \
   -d '{"query": "test"}'
 # Expected: 401 Unauthorized
 
 # Test with API key (should succeed)
-curl http://172.16.99.29:8001/search \
+curl http://YOUR_SERVER_IP:8001/search \
   -H "Content-Type: application/json" \
   -H "X-API-Key: Kz8x9Y2p_vQ1rT3mN4sL7wE6uA5hJ8bC9dF0gH1iK2jM3n" \
   -d '{"query": "test", "top_k": 1}'
@@ -555,7 +555,7 @@ async def verify_api_key(api_key: str = Security(api_key_header)):
 5. **Test gradually**
    ```bash
    # Test one client first
-   curl -H "X-API-Key: YOUR_KEY" http://172.16.99.29:8001/health
+   curl -H "X-API-Key: YOUR_KEY" http://YOUR_SERVER_IP:8001/health
 
    # Roll out to all clients
    ```

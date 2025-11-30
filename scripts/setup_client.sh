@@ -5,7 +5,7 @@
 set -e  # Exit on error
 
 # Configuration
-SERVER_IP="${RAG_SERVER_IP:-172.16.99.29}"
+SERVER_IP="${RAG_SERVER_IP:-YOUR_SERVER_IP}"
 SERVER_PORT="8001"
 PROJECT_NAME="geo-rag"
 
