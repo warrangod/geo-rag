@@ -27,6 +27,8 @@ services:
     env_file:
       - .env
     volumes:
+      # Mount RAG server for development (hot reload)
+      - ./rag_server.py:/app/rag_server.py
       # Mount entire tor_project for code access
       - /fs1/tor_project:/code:ro
       # Mount logs

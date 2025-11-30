@@ -5,6 +5,7 @@ GPU-accelerated semantic search for geospatial/satellite processing code
 """
 
 import os
+import ast
 import logging
 from pathlib import Path
 from typing import List, Dict, Optional
@@ -163,6 +164,218 @@ def extract_geo_metadata(content: str) -> Dict:
     )
 
     return metadata
+
+
+def chunk_code_ast(content: str, file_path: str, chunk_size: int = 1000) -> List[Dict]:
+    """
+    AST-based code chunking that respects semantic boundaries.
+
+    Chunks code by complete functions, classes, and methods instead of
+    arbitrary character counts. Preserves context and extracts rich metadata.
+
+    Args:
+        content: Python source code
+        file_path: Path to file
+        chunk_size: Maximum characters per chunk (for splitting large nodes)
+
+    Returns:
+        List of chunk dictionaries with metadata
+    """
+    try:
+        tree = ast.parse(content)
+    except SyntaxError as e:
+        logger.warning(f"AST parse failed for {file_path}: {e}. Falling back to line-based chunking.")
+        return chunk_code(content, file_path, chunk_size, 100)
+
+    chunks = []
+    lines = content.split('\n')
+
+    def get_node_source(node):
+        """Extract source code for an AST node"""
+        try:
+            return ast.get_source_segment(content, node)
+        except:
+            # Fallback to line-based extraction
+            if hasattr(node, 'lineno') and hasattr(node, 'end_lineno'):
+                start = node.lineno - 1
+                end = node.end_lineno
+                return '\n'.join(lines[start:end])
+            return None
+
+    def extract_metadata(node, parent_class=None):
+        """Extract rich metadata from AST node"""
+        metadata = {
+            'node_type': type(node).__name__,
+            'name': getattr(node, 'name', None),
+            'parent_class': parent_class,
+            'docstring': ast.get_docstring(node),
+            'args': []
+        }
+
+        # Extract function/method arguments
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            metadata['args'] = [arg.arg for arg in node.args.args]
+
+        return metadata
+
+    def process_node(node, parent_class=None, chunk_index=[0]):
+        """Process an AST node and create chunks"""
+        node_source = get_node_source(node)
+
+        if not node_source:
+            return
+
+        # Extract node metadata
+        node_meta = extract_metadata(node, parent_class)
+
+        # Get line numbers
+        start_line = getattr(node, 'lineno', 1)
+        end_line = getattr(node, 'end_lineno', start_line)
+
+        # Enrich content with context
+        if parent_class:
+            context_header = f"# Class: {parent_class} > {node_meta['node_type']}: {node_meta['name']}\n"
+        else:
+            context_header = f"# {node_meta['node_type']}: {node_meta['name']}\n" if node_meta['name'] else ""
+
+        enriched_content = context_header + node_source
+
+        # Check if node is too large
+        if len(enriched_content) <= chunk_size:
+            # Perfect size - keep as single chunk
+            geo_meta = extract_geo_metadata(enriched_content)
+
+            chunks.append({
+                'text': enriched_content,
+                'file_path': file_path,
+                'chunk_index': chunk_index[0],
+                'start_line': start_line,
+                'end_line': end_line,
+                'size': len(enriched_content),
+                'node_type': node_meta['node_type'],
+                'node_name': node_meta['name'],
+                'parent_class': node_meta['parent_class'],
+                'docstring': node_meta['docstring'],
+                'function_args': node_meta['args'],
+                **geo_meta
+            })
+            chunk_index[0] += 1
+        else:
+            # Too large - split but preserve signature and docstring
+            logger.debug(f"Large node ({len(enriched_content)} chars): {node_meta['name']} in {file_path}")
+
+            # For classes, process methods individually
+            if isinstance(node, ast.ClassDef):
+                for item in node.body:
+                    if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        process_node(item, parent_class=node.name, chunk_index=chunk_index)
+            else:
+                # For large functions, split with header preservation
+                signature = node_source.split('\n')[0]  # First line (def ...)
+                docstring_text = f'    """{node_meta["docstring"]}"""' if node_meta['docstring'] else ""
+                header = f"{signature}\n{docstring_text}\n" if docstring_text else f"{signature}\n"
+
+                body_start = len(header)
+                body = enriched_content[body_start:]
+
+                # Split body into smaller chunks
+                body_lines = body.split('\n')
+                current_chunk_lines = []
+                current_size = len(context_header + header)
+
+                for line in body_lines:
+                    if current_size + len(line) + 1 > chunk_size and current_chunk_lines:
+                        # Create chunk with header
+                        chunk_text = context_header + header + '\n'.join(current_chunk_lines)
+                        geo_meta = extract_geo_metadata(chunk_text)
+
+                        chunks.append({
+                            'text': chunk_text,
+                            'file_path': file_path,
+                            'chunk_index': chunk_index[0],
+                            'start_line': start_line,
+                            'end_line': end_line,
+                            'size': len(chunk_text),
+                            'node_type': node_meta['node_type'],
+                            'node_name': node_meta['name'],
+                            'parent_class': node_meta['parent_class'],
+                            'docstring': node_meta['docstring'],
+                            'function_args': node_meta['args'],
+                            **geo_meta
+                        })
+                        chunk_index[0] += 1
+
+                        current_chunk_lines = []
+                        current_size = len(context_header + header)
+
+                    current_chunk_lines.append(line)
+                    current_size += len(line) + 1
+
+                # Add remaining chunk
+                if current_chunk_lines:
+                    chunk_text = context_header + header + '\n'.join(current_chunk_lines)
+                    geo_meta = extract_geo_metadata(chunk_text)
+
+                    chunks.append({
+                        'text': chunk_text,
+                        'file_path': file_path,
+                        'chunk_index': chunk_index[0],
+                        'start_line': start_line,
+                        'end_line': end_line,
+                        'size': len(chunk_text),
+                        'node_type': node_meta['node_type'],
+                        'node_name': node_meta['name'],
+                        'parent_class': node_meta['parent_class'],
+                        'docstring': node_meta['docstring'],
+                        'function_args': node_meta['args'],
+                        **geo_meta
+                    })
+                    chunk_index[0] += 1
+
+    # Process top-level nodes
+    chunk_counter = [0]  # Use list for mutability in nested function
+
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            # Top-level function
+            process_node(node, parent_class=None, chunk_index=chunk_counter)
+
+        elif isinstance(node, ast.ClassDef):
+            # Class - process it and its methods
+            class_source = get_node_source(node)
+            class_meta = extract_metadata(node)
+
+            # If class is small enough, keep it as one chunk
+            if class_source and len(class_source) <= chunk_size:
+                geo_meta = extract_geo_metadata(class_source)
+                start_line = getattr(node, 'lineno', 1)
+                end_line = getattr(node, 'end_lineno', start_line)
+
+                chunks.append({
+                    'text': class_source,
+                    'file_path': file_path,
+                    'chunk_index': chunk_counter[0],
+                    'start_line': start_line,
+                    'end_line': end_line,
+                    'size': len(class_source),
+                    'node_type': 'ClassDef',
+                    'node_name': class_meta['name'],
+                    'parent_class': None,
+                    'docstring': class_meta['docstring'],
+                    'function_args': [],
+                    **geo_meta
+                })
+                chunk_counter[0] += 1
+            else:
+                # Large class - process methods individually
+                process_node(node, parent_class=None, chunk_index=chunk_counter)
+
+    # If no chunks were created (e.g., file with only imports/globals), fallback
+    if not chunks:
+        logger.debug(f"No AST nodes extracted for {file_path}, using line-based chunking")
+        return chunk_code(content, file_path, chunk_size, 100)
+
+    return chunks
 
 
 def chunk_code(content: str, file_path: str, chunk_size: int, overlap: int) -> List[Dict]:
@@ -341,8 +554,11 @@ async def index_codebase(request: IndexRequest, background_tasks: BackgroundTask
                 if not content.strip():
                     continue
 
-                # Chunk the file
-                chunks = chunk_code(content, str(file_path), CHUNK_SIZE, CHUNK_OVERLAP)
+                # Chunk the file using AST-based chunking for Python files
+                if file_path.suffix == '.py':
+                    chunks = chunk_code_ast(content, str(file_path), CHUNK_SIZE)
+                else:
+                    chunks = chunk_code(content, str(file_path), CHUNK_SIZE, CHUNK_OVERLAP)
 
                 if not chunks:
                     continue
@@ -357,8 +573,16 @@ async def index_codebase(request: IndexRequest, background_tasks: BackgroundTask
 
                 # Prepare data for ChromaDB
                 ids = [f"{file_path.name}_{c['chunk_index']}_{hash(str(file_path))}" for c in chunks]
-                metadatas = [
-                    {
+                metadatas = []
+                for c in chunks:
+                    # Sanitize metadata values (ChromaDB only accepts str, int, float, bool)
+                    # Convert None to empty string and truncate long strings
+                    node_type = str(c.get('node_type') or '')
+                    node_name = str(c.get('node_name') or '')
+                    parent_class = str(c.get('parent_class') or '')
+                    docstring = str(c.get('docstring') or '')[:500]  # Truncate long docstrings
+
+                    metadatas.append({
                         'file_path': c['file_path'],
                         'chunk_index': c['chunk_index'],
                         'start_line': c['start_line'],
@@ -368,10 +592,15 @@ async def index_codebase(request: IndexRequest, background_tasks: BackgroundTask
                         'sensors': ','.join(c['sensors']),
                         'indices': ','.join(c['indices']),
                         'ml_components': ','.join(c['ml_components']),
-                        'has_temporal': c['has_temporal']
-                    }
-                    for c in chunks
-                ]
+                        'has_temporal': c['has_temporal'],
+                        # AST-specific metadata (sanitized)
+                        'node_type': node_type,
+                        'node_name': node_name,
+                        'parent_class': parent_class,
+                        'docstring': docstring,
+                        'function_args': ','.join(c.get('function_args', []))
+                    })
+
 
                 # Add to collection
                 collection.add(
@@ -457,7 +686,13 @@ async def search_code(request: SearchRequest):
                     'sensors': metadata.get('sensors', '').split(',') if metadata.get('sensors') else [],
                     'indices': metadata.get('indices', '').split(',') if metadata.get('indices') else [],
                     'ml_components': metadata.get('ml_components', '').split(',') if metadata.get('ml_components') else [],
-                    'has_temporal': metadata.get('has_temporal', False)
+                    'has_temporal': metadata.get('has_temporal', False),
+                    # AST-specific metadata
+                    'node_type': metadata.get('node_type', ''),
+                    'node_name': metadata.get('node_name', ''),
+                    'parent_class': metadata.get('parent_class', ''),
+                    'docstring': metadata.get('docstring', ''),
+                    'function_args': metadata.get('function_args', '').split(',') if metadata.get('function_args') else []
                 }
             ))
 
