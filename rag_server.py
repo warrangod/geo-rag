@@ -526,8 +526,20 @@ async def index_codebase(request: IndexRequest, background_tasks: BackgroundTask
 
         # Collect files
         code_files = []
+        EXCLUDE_DIRS = {
+            '.git', '__pycache__', 'node_modules', '.ipynb_checkpoints',
+            'env', 'venv', '.venv', '.env', 'virtualenv',
+            'site-packages', 'dist-packages',
+            'build', 'dist', '.eggs', 'eggs',
+            'lib', 'lib64', 'bin', 'include', 'Scripts',
+            '.tox', '.pytest_cache', '.mypy_cache', '__pypackages__'
+        }
+
         for ext in request.file_extensions:
-            code_files.extend(full_path.rglob(f'*{ext}'))
+            for file_path in full_path.rglob(f'*{ext}'):
+                # Check if any part of the path is in excluded dirs
+                if not any(part in EXCLUDE_DIRS for part in file_path.parts):
+                    code_files.append(file_path)
 
         logger.info(f"Found {len(code_files)} files to process")
 
